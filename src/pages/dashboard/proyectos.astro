@@ -1,0 +1,32 @@
+---
+import Dashboard from '../../layouts/Dashboard.astro';
+import { caseStudies } from '../../lib/case-studies';
+---
+
+<Dashboard title="Proyectos">
+  <div class="overflow-x-auto rounded-[var(--radius-card)] border border-ink/10">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-ink/[0.03] text-ink/60">
+        <tr>
+          <th class="px-4 py-3 font-medium">Proyecto</th>
+          <th class="px-4 py-3 font-medium">Cliente</th>
+          <th class="px-4 py-3 font-medium">Año</th>
+          <th class="px-4 py-3 font-medium">Categoría</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-ink/10">
+        {
+          caseStudies.map((c) => (
+            <tr>
+              <td class="px-4 py-3 font-medium">{c.title}</td>
+              <td class="px-4 py-3">{c.client}</td>
+              <td class="px-4 py-3">{c.year}</td>
+              <td class="px-4 py-3 text-ink/60">{c.category}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-4 text-xs text-ink/40">Demo: la creación y edición se conectará vía Supabase.</p>
+</Dashboard>

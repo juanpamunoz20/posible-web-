@@ -1,0 +1,44 @@
+---
+import Dashboard from '../../layouts/Dashboard.astro';
+import { demoRequests, statusLabels } from '../../lib/demo-requests';
+
+const total = demoRequests.length;
+const nuevas = demoRequests.filter((r) => r.status === 'nueva' || r.status === 'en_revision').length;
+const completadas = demoRequests.filter((r) => r.status === 'completada').length;
+const stats = [
+  { label: 'Solicitudes', value: total },
+  { label: 'Activas', value: nuevas },
+  { label: 'Completadas', value: completadas },
+];
+---
+
+<Dashboard title="Resumen">
+  <div class="grid gap-4 sm:grid-cols-3">
+    {
+      stats.map((s) => (
+        <div class="rounded-[var(--radius-card)] border border-ink/10 bg-paper p-5 shadow-soft">
+          <p class="font-mono text-xs uppercase tracking-widest text-oxide">{s.label}</p>
+          <p class="mt-2 font-display text-3xl font-semibold text-green">{s.value}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="mt-8 rounded-[var(--radius-card)] border border-ink/10 bg-paper p-5 shadow-soft">
+    <h2 class="font-display text-lg font-semibold">Últimas solicitudes</h2>
+    <ul class="mt-4 divide-y divide-ink/10">
+      {
+        demoRequests.slice(0, 4).map((r) => (
+          <li class="flex items-center justify-between py-3">
+            <div>
+              <p class="font-medium">{r.name}</p>
+              <p class="font-mono text-xs text-ink/40">{r.id} · {r.service}</p>
+            </div>
+            <span class="rounded-full bg-green/10 px-2.5 py-1 text-xs text-green">{statusLabels[r.status]}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <a href="/dashboard/solicitudes" class="mt-4 inline-block text-sm font-medium text-green hover:underline">Ver todas →</a>
+  </div>
+</Dashboard>

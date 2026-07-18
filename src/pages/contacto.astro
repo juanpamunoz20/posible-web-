@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+
+const channels = [
+  { label: 'Email', value: site.email, href: `mailto:${site.email}` },
+  { label: 'WhatsApp', value: '+57 300 000 0000', href: `https://wa.me/${site.whatsapp}` },
+  { label: 'Ubicación', value: 'Trabajo remoto · Colombia', href: null },
+];
+---
+
+<Base title="Contacto" description="Hablemos de tu proyecto.">
+  <section class="relative overflow-hidden">
+    <div class="grid-draft absolute inset-0 -z-10"></div>
+    <div class="mx-auto max-w-3xl px-5 py-20 md:py-28">
+      <p class="font-mono text-xs uppercase tracking-[0.3em] text-oxide">Contacto</p>
+      <h1 class="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">Hablemos</h1>
+      <p class="mt-4 text-lg text-ink/70">Cuéntame qué necesitas. Respondo en menos de 48 horas.</p>
+
+      <div class="mt-10 grid gap-4 sm:grid-cols-3">
+        {
+          channels.map((c) => (
+            <div class="rounded-[var(--radius-card)] border border-ink/10 bg-paper p-5 shadow-soft">
+              <p class="font-mono text-xs uppercase tracking-widest text-oxide">{c.label}</p>
+              {c.href ? (
+                <a href={c.href} class="mt-2 block font-medium text-green hover:underline">{c.value}</a>
+              ) : (
+                <p class="mt-2 font-medium">{c.value}</p>
+              )}
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 rounded-[var(--radius-card)] border border-ink/10 bg-paper p-6 shadow-soft">
+        <p class="font-display text-xl font-semibold">¿Prefieres ir directo al grano?</p>
+        <p class="mt-2 text-ink/70">Usa el asistente de 5 pasos y te dejo una primera lectura del proyecto.</p>
+        <a href="/iniciar-proyecto" class="btn-shine mt-5 inline-flex rounded-full bg-green px-6 py-3 text-sm font-medium text-paper transition-transform hover:scale-[1.03]">
+          Iniciar proyecto
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

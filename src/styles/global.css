@@ -1,0 +1,135 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f7f5f0;
+  --color-paper-dark: #0e0f0c;
+  --color-ink: #16170f;
+  --color-ink-dark: #e9e7df;
+  --color-green: #1f3d3a;
+  --color-green-light: #6fb3a6;
+  --color-oxide: #c2613f;
+  --color-oxide-dark: #e08a63;
+
+  --font-sans: 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Fraunces', ui-serif, Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --shadow-soft: 0 1px 2px rgba(22, 23, 15, 0.04), 0 8px 30px rgba(22, 23, 15, 0.06);
+  --radius-card: 14px;
+}
+
+:root {
+  --bg: var(--color-paper);
+  --fg: var(--color-ink);
+  --accent: var(--color-green);
+  --accent-soft: var(--color-green-light);
+  --warm: var(--color-oxide);
+}
+
+.dark {
+  --bg: var(--color-paper-dark);
+  --fg: var(--color-ink-dark);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-green);
+  color: #f7f5f0;
+}
+
+/* Drifting engineering grid backdrop */
+.grid-draft {
+  background-image:
+    linear-gradient(to right, rgba(31, 61, 58, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 61, 58, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: center;
+  animation: gridDrift 28s linear infinite;
+}
+
+@keyframes gridDrift {
+  from { background-position: 0 0; }
+  to { background-position: 44px 44px; }
+}
+
+/* Registration mark — CMYK-style corner tick */
+.reg-mark {
+  position: relative;
+}
+.reg-mark::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-left: 1.5px solid var(--warm);
+  border-top: 1.5px solid var(--warm);
+  opacity: 0.5;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Shine hover for buttons */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+.btn-shine:hover::after {
+  left: 140%;
+}
+
+@media (max-width: 640px) {
+  .grid-draft { background-size: 32px 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .grid-draft { animation: none; }
+  .btn-shine::after { transition: none; }
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Scroll reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-name span {
+  display: inline-block;
+}

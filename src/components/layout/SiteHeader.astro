@@ -1,0 +1,91 @@
+---
+import { site } from '../../lib/site';
+import { cn } from '../../lib/utils';
+
+const links = [
+  { href: '/sobre-mi', label: 'Sobre mí' },
+  { href: '/servicios', label: 'Servicios' },
+  { href: '/portafolio', label: 'Portafolio' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/contacto', label: 'Contacto' },
+];
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-ink/10 bg-paper/85 backdrop-blur-md"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+    <a href="/" class="group flex items-center gap-2">
+      <span class="reg-mark inline-flex h-7 w-7 items-center justify-center rounded-full border border-oxide/60 font-mono text-xs text-oxide">JP</span>
+      <span class="font-display text-lg font-semibold tracking-tight">Juan Pablo Muñoz</span>
+    </a>
+
+    <nav class="hidden items-center gap-7 md:flex">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class={cn(
+              'relative text-sm font-medium transition-colors',
+              isActive(link.href) ? 'text-green' : 'text-ink/70 hover:text-ink'
+            )}
+          >
+            {link.label}
+            {isActive(link.href) && (
+              <span class="absolute -bottom-1.5 left-0 h-[2px] w-full bg-oxide" />
+            )}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a
+      href="/iniciar-proyecto"
+      class="btn-shine hidden rounded-full bg-green px-5 py-2 text-sm font-medium text-paper transition-transform hover:scale-[1.03] md:inline-flex"
+    >
+      Iniciar proyecto
+    </a>
+
+    <button
+      id="menu-toggle"
+      class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-ink/15 md:hidden"
+      aria-label="Abrir menú"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 6h18M3 12h18M3 18h18" />
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-ink/10 bg-paper md:hidden">
+    <nav class="flex flex-col px-5 py-3">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class={cn(
+              'py-2.5 text-sm font-medium',
+              isActive(link.href) ? 'text-green' : 'text-ink/70'
+            )}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a href="/iniciar-proyecto" class="btn-shine mt-2 rounded-full bg-green px-5 py-2.5 text-center text-sm font-medium text-paper">
+        Iniciar proyecto
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+  });
+</script>

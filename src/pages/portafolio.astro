@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/sections/ProjectCard.astro';
+import { caseStudies } from '../lib/case-studies';
+
+const cats = ['todos', ...new Set(caseStudies.map((c) => c.category))];
+---
+
+<Base title="Portafolio" description="Casos de estudio de marca, producto y experiencia digital.">
+  <section class="relative overflow-hidden">
+    <div class="grid-draft absolute inset-0 -z-10"></div>
+    <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+      <p class="font-mono text-xs uppercase tracking-[0.3em] text-oxide">Portafolio</p>
+      <h1 class="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">
+        Trabajos que se sostienen solos
+      </h1>
+      <div id="filters" class="mt-8 flex flex-wrap gap-2">
+        {
+          cats.map((c) => (
+            <button
+              data-filter={c}
+              class="filter-btn rounded-full border border-ink/15 px-4 py-2 text-sm transition-colors aria-pressed:bg-green aria-pressed:text-paper"
+              aria-pressed={c === 'todos' ? 'true' : 'false'}
+            >
+              {c === 'todos' ? 'Todos' : c}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 pb-24">
+    <div id="grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        caseStudies.map((p) => (
+          <div class="card" data-category={p.category}>
+            <ProjectCard project={p} />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.card');
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      cards.forEach((c) => {
+        const show = f === 'todos' || c.dataset.category === f;
+        c.classList.toggle('hidden', !show);
+      });
+    });
+  });
+</script>

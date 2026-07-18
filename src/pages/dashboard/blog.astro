@@ -1,0 +1,22 @@
+---
+import Dashboard from '../../layouts/Dashboard.astro';
+import { posts } from '../../lib/posts';
+---
+
+<Dashboard title="Blog">
+  <div class="rounded-[var(--radius-card)] border border-ink/10">
+    <ul class="divide-y divide-ink/10">
+      {
+        posts.map((p) => (
+          <li class="flex items-center justify-between px-4 py-3">
+            <div>
+              <p class="font-medium">{p.title}</p>
+              <p class="font-mono text-xs text-ink/40">{p.category} · {p.date}</p>
+            </div>
+            <span class="rounded-full bg-green/10 px-2.5 py-1 text-xs text-green">Publicado</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Dashboard>

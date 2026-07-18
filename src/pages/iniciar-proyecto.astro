@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectWizard from '../components/react/ProjectWizard.tsx';
+
+const steps = [
+  { n: '01', t: 'Datos', d: 'Quién eres y cómo te respondo.' },
+  { n: '02', t: 'Proyecto', d: 'Qué servicio necesitas.' },
+  { n: '03', t: 'Alcance', d: 'Presupuesto y tiempos.' },
+  { n: '04', t: 'Mensaje', d: 'El reto en tus palabras.' },
+  { n: '05', t: 'Envío', d: 'Revisa y envía.' },
+];
+---
+
+<Base title="Iniciar proyecto" description="Asistente de 5 pasos para arrancar tu proyecto de diseño.">
+  <section class="relative overflow-hidden">
+    <div class="grid-draft absolute inset-0 -z-10"></div>
+    <div class="mx-auto max-w-3xl px-5 py-16 md:py-24">
+      <p class="font-mono text-xs uppercase tracking-[0.3em] text-oxide">Iniciar proyecto</p>
+      <h1 class="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">Cinco pasos, cero fricción</h1>
+      <p class="mt-4 text-lg text-ink/70">Completa el asistente y recibe una primera lectura en 48 horas.</p>
+
+      <ol class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-5">
+        {
+          steps.map((s) => (
+            <li class="rounded-xl border border-ink/10 bg-paper p-3">
+              <span class="font-display text-lg font-semibold text-green">{s.n}</span>
+              <p class="mt-1 text-xs font-medium">{s.t}</p>
+              <p class="mt-0.5 text-[11px] text-ink/50">{s.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="mt-10">
+        <ProjectWizard client:load />
+      </div>
+    </div>
+  </section>
+</Base>

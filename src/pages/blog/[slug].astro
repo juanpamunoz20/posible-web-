@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import Markdown from '../../components/react/Markdown.tsx';
+import { posts } from '../../lib/posts';
+import { formatDate } from '../../lib/utils';
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const post = posts.find((p) => p.slug === slug)!;
+const related = posts.filter((p) => p.slug !== slug).slice(0, 2);
+---
+
+<Base title={post.title} description={post.excerpt} image={post.cover}>
+  <article class="mx-auto max-w-3xl px-5 py-16">
+    <a href="/blog" class="text-sm font-medium text-green hover:underline">← Blog</a>
+    <span class="mt-6 block font-mono text-xs uppercase tracking-widest text-green">{post.category}</span>
+    <h1 class="mt-2 font-display text-4xl font-semibold leading-tight sm:text-5xl">{post.title}</h1>
+    <p class="mt-4 text-sm text-ink/40">{formatDate(post.date)} · {post.readingTime} min de lectura</p>
+    <div class="reg-mark mt-8 overflow-hidden rounded-[var(--radius-card)]">
+      <img src={post.cover} alt={post.title} class="aspect-[16/9] w-full object-cover" />
+    </div>
+    <div class="mt-10">
+      <Markdown content={post.content} client:load />
+    </div>
+  </article>
+
+  <section class="border-t border-ink/10 py-12">
+    <div class="mx-auto max-w-3xl px-5">
+      <h2 class="font-display text-xl font-semibold">Sigue leyendo</h2>
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        {
+          related.map((p) => (
+            <a href={`/blog/${p.slug}`} class="rounded-[var(--radius-card)] border border-ink/10 p-4 transition-colors hover:border-green">
+              <span class="font-mono text-xs uppercase tracking-widest text-green">{p.category}</span>
+              <h3 class="mt-1 font-medium">{p.title}</h3>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

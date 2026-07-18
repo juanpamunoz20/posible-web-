@@ -1,0 +1,39 @@
+---
+import Parallax from '../react/Parallax.tsx';
+
+interface Props {
+  title: string;
+  text: string;
+  image: string;
+  reverse?: boolean;
+  ctaHref?: string;
+  ctaLabel?: string;
+}
+
+const { title, text, image, reverse = false, ctaHref, ctaLabel } = Astro.props;
+---
+
+<section class="relative overflow-hidden py-8" data-reveal>
+  <div class="grid-draft absolute inset-0 -z-10 opacity-40"></div>
+  <div class="mx-auto max-w-6xl px-5">
+    <div class={`grid items-center gap-10 md:grid-cols-12 ${reverse ? 'md:[&>*:first-child]:order-2' : ''}`}>
+      <div class="md:col-span-6">
+        <div class="reg-mark h-full overflow-hidden rounded-[var(--radius-card)] shadow-soft">
+          <Parallax src={image} alt={title} speed={0.2} className="h-full min-h-[360px] w-full" client:visible />
+        </div>
+      </div>
+      <div class="md:col-span-6">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-oxide">Estudio</span>
+        <h3 class="mt-3 font-display text-3xl font-semibold leading-tight sm:text-4xl">{title}</h3>
+        <p class="mt-4 max-w-md text-lg text-ink/70" set:html={text}></p>
+        {
+          ctaHref && (
+            <a href={ctaHref} class="btn-shine mt-7 inline-flex rounded-full bg-green px-6 py-3 text-sm font-medium text-paper transition-transform hover:scale-[1.03]">
+              {ctaLabel}
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

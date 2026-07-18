@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/sections/Hero.astro';
+import ServiceGrid from '../components/sections/ServiceGrid.astro';
+import FeaturedEditorial from '../components/sections/FeaturedEditorial.astro';
+import ShowcaseBand from '../components/sections/ShowcaseBand.astro';
+import TestimonialGrid from '../components/sections/TestimonialGrid.astro';
+import Faq from '../components/sections/Faq.astro';
+import Cta from '../components/sections/Cta.astro';
+---
+
+<Base>
+  <Hero />
+  <ServiceGrid />
+  <FeaturedEditorial />
+  <ShowcaseBand
+    title="Diseño que se fabrica"
+    text="No entrego solo imágenes: entrego planos, especificaciones y un sistema que tu equipo puede usar mañana sin mí."
+    image="https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=1200&auto=format&fit=crop"
+    ctaHref="/servicios"
+    ctaLabel="Explorar servicios"
+  />
+  <TestimonialGrid />
+  <Faq />
+  <Cta />
+</Base>

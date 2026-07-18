@@ -1,0 +1,34 @@
+---
+import type { CaseStudy } from '../../lib/types';
+
+interface Props {
+  project: CaseStudy;
+}
+
+const { project } = Astro.props;
+---
+
+<a
+  href={`/portafolio/${project.slug}`}
+  class="group block overflow-hidden rounded-[var(--radius-card)] border border-ink/10 bg-paper shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+>
+  <div class="relative aspect-[4/3] overflow-hidden">
+    <img
+      src={project.cover}
+      alt={project.title}
+      loading="lazy"
+      class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+    />
+    <span class="absolute left-3 top-3 rounded-full bg-paper/90 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-green backdrop-blur">
+      {project.category}
+    </span>
+    <span class="absolute bottom-3 right-3 translate-y-2 rounded-full bg-green/90 px-3 py-1 text-xs font-medium text-paper opacity-0 backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+      Ver caso →
+    </span>
+  </div>
+  <div class="p-5">
+    <h3 class="font-display text-xl font-semibold transition-colors group-hover:text-green">{project.title}</h3>
+    <p class="mt-2 line-clamp-2 text-sm text-ink/60">{project.excerpt}</p>
+    <span class="mt-4 inline-block font-mono text-sm text-ink/40">{project.year}</span>
+  </div>
+</a>

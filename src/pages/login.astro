@@ -1,0 +1,32 @@
+---
+import LoginForm from '../components/react/admin/LoginForm.tsx';
+import { site } from '../lib/site';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acceso · {site.name}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style is:global>
+      :root { --bg: #f7f5f0; --fg: #16170f; --green: #1f3d3a; }
+      body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Sora', sans-serif; }
+      a { color: var(--green); }
+    </style>
+  </head>
+  <body class="grid min-h-screen place-items-center px-5">
+    <div class="w-full max-w-sm">
+      <div class="mb-6 text-center">
+        <a href="/" class="font-display text-lg font-semibold">{site.name}</a>
+        <p class="mt-1 text-xs text-ink/40">Panel de gestión del estudio</p>
+      </div>
+      <LoginForm client:load onLogin={() => (window.location.href = '/dashboard')} />
+      <p class="mt-4 text-center text-xs text-ink/40">
+        Demo: cualquier email y contraseña te dan acceso.
+      </p>
+    </div>
+  </body>
+</html>

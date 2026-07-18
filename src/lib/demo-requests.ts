@@ -1,0 +1,63 @@
+import type { ProjectRequest } from './types';
+
+export const demoRequests: ProjectRequest[] = [
+  {
+    id: 'JPM-2026-0001',
+    name: 'Lucía Restrepo',
+    email: 'lucia@savia.co',
+    phone: '+57 311 000 0001',
+    company: 'Savía Botanicals',
+    service: 'Identidad de marca',
+    budget: '$8M – $20M COP',
+    timeline: '1 – 2 meses',
+    message: 'Necesitamos evolucionar la identidad para entrar a retail premium este año.',
+    files: ['moodboard.pdf'],
+    status: 'en_revision',
+    createdAt: '2026-06-28T10:30:00.000Z',
+  },
+  {
+    id: 'JPM-2026-0002',
+    name: 'Andrés Gómez',
+    email: 'andres@tellernorte.co',
+    phone: '+57 312 000 0002',
+    company: 'Taller Norte',
+    service: 'Diseño industrial',
+    budget: 'Más de $20M COP',
+    timeline: '3 – 6 meses',
+    message: 'Línea de mobiliario modular para exportación. Requiere ingeniería de producto.',
+    files: ['referencias.zip'],
+    status: 'aprobada',
+    createdAt: '2026-06-20T14:10:00.000Z',
+  },
+  {
+    id: 'JPM-2026-0003',
+    name: 'Mariana Vélez',
+    email: 'mariana@cimbra.app',
+    service: 'UI/UX de producto',
+    budget: '$3M – $8M COP',
+    timeline: '1 – 2 meses',
+    message: 'Rediseño de flujos críticos de la plataforma. Retención cayendo.',
+    status: 'nueva',
+    createdAt: '2026-07-10T09:00:00.000Z',
+  },
+  {
+    id: 'JPM-2026-0004',
+    name: 'Carlos Pérez',
+    email: 'carlos@panaderia.co',
+    service: 'Packaging',
+    budget: '$1M – $3M COP',
+    timeline: 'Flexible',
+    message: 'Empaque para pan artesanal, materiales compostables.',
+    status: 'completada',
+    createdAt: '2026-05-12T16:45:00.000Z',
+  },
+];
+
+export const statusLabels: Record<ProjectRequest['status'], string> = {
+  nueva: 'Nueva',
+  en_revision: 'En revisión',
+  aprobada: 'Aprobada',
+  en_produccion: 'En producción',
+  completada: 'Completada',
+  archivada: 'Archivada',
+};
